@@ -15,11 +15,14 @@ CREATE TABLE IF NOT EXISTS cabel_customers (
   id INT AUTO_INCREMENT PRIMARY KEY,
   customer_code VARCHAR(100) NOT NULL UNIQUE,
   name VARCHAR(200) NOT NULL,
-  address TEXT,
+  email VARCHAR(255),
   phone VARCHAR(50),
+  address TEXT,
   plan VARCHAR(100),
   connected_on DATE,
-  status ENUM('active','inactive','suspended') DEFAULT 'active',
+  status ENUM('Active','Inactive','Suspended','Pending') DEFAULT 'Active',
+  payment_status ENUM('Completed','Pending') DEFAULT 'Pending',
+  amount DECIMAL(10,2),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -37,13 +40,23 @@ CREATE TABLE IF NOT EXISTS cabel_invoices (
 -- Wifi-specific tables
 CREATE TABLE IF NOT EXISTS wifi_customers (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  mac_address VARCHAR(100) NOT NULL UNIQUE,
+  mac_address VARCHAR(100),
   name VARCHAR(200) NOT NULL,
-  location VARCHAR(255),
-  phone VARCHAR(50),
-  plan_id INT,
+  email VARCHAR(255),
+  connection_type VARCHAR(50),
+  city VARCHAR(100),
+  address TEXT,
+  contact_number VARCHAR(50),
+  zone_name VARCHAR(100),
+  plan_name VARCHAR(100),
+  registration_date DATE,
+  renew_date DATE,
+  expiry_date DATE,
+  status ENUM('Active','Inactive','Suspended','Pending') DEFAULT 'Active',
+  payment_status ENUM('Completed','Pending') DEFAULT 'Pending',
+  amount DECIMAL(10,2),
+  bandwidth VARCHAR(50),
   connected_on DATE,
-  status ENUM('active','inactive','suspended') DEFAULT 'active',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

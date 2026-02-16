@@ -1,7 +1,7 @@
 const pool = require('../db');
 
 async function getAllCustomers() {
-  const [rows] = await pool.execute('SELECT * FROM wifi_customers');
+  const [rows] = await pool.execute('SELECT * FROM wifi_customers ORDER BY id DESC');
   return rows;
 }
 
@@ -20,7 +20,6 @@ async function addCustomer(data) {
     address,
     contact_number,
     zone_name,
-    plan_id,
     plan_name,
     registration_date,
     renew_date,
@@ -28,12 +27,13 @@ async function addCustomer(data) {
     status,
     amount,
     bandwidth,
+    payment_status,
     connected_on
   } = data;
 
   const [result] = await pool.execute(
     `INSERT INTO wifi_customers
-      (mac_address, name, connection_type, email, city, address, contact_number, zone_name, plan_id, plan_name, registration_date, renew_date, expiry_date, status, amount, bandwidth, connected_on)
+      (mac_address, name, connection_type, email, city, address, contact_number, zone_name, plan_name, registration_date, renew_date, expiry_date, status, amount, bandwidth, payment_status, connected_on)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     [
       mac_address || null,
@@ -44,14 +44,14 @@ async function addCustomer(data) {
       address || null,
       contact_number || null,
       zone_name || null,
-      plan_id || null,
       plan_name || null,
       registration_date || null,
       renew_date || null,
       expiry_date || null,
-      status || 'active',
+      status || 'Active',
       amount || null,
       bandwidth || null,
+      payment_status || 'Pending',
       connected_on || registration_date || null
     ]
   );
